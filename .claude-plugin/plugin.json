@@ -1,8 +1,8 @@
 {
   "name": "rinda",
   "displayName": "Rinda",
-  "version": "0.12.0",
-  "description": "Run Rinda export sales from your AI assistant: buyer lists, email campaigns and the inbox, with a confirmation before anything is sent.",
+  "version": "0.20.0",
+  "description": "Run Rinda export sales from your AI assistant: buyer search, buyer lists, email campaigns and the inbox, with a confirmation before anything is sent.",
   "author": {
     "name": "Grinda AI",
     "url": "https://rinda.ai"
