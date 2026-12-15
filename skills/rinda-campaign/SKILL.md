@@ -1,6 +1,6 @@
 ---
 name: rinda-campaign
-description: Create, review, test, start and change email campaigns (캠페인) in Rinda — from "누구에게 무엇을 보낼지" to sending, with every option the web campaign builder has (recipients, send times, mailboxes, signature, products, company document, attachments, ad label). Use when the user wants to send emails to buyers ("이 그룹에 메일 보내줘", "캠페인 만들어줘", "후속 메일 바꿔줘", "테스트로 나한테 보내봐", "캠페인 복사해서 다른 그룹에도"), to check who got what, to pause, resume or stop one buyer or re-send to a corrected address, or to pause, resume, archive, postpone, copy or delete a campaign.
+description: Create, review, test, start and change email campaigns (캠페인) in Rinda — from "누구에게 무엇을 보낼지" to sending, with every option the web campaign builder has (recipients, send times, mailboxes, signature, products, company document, attachments, ad label). Use when the user wants to send emails to buyers ("이 그룹에 메일 보내줘", "캠페인 만들어줘", "후속 메일 바꿔줘", "테스트로 나한테 보내봐"), to check who got what, to pause, resume or stop one buyer or re-send to a corrected address, or to pause, resume, archive, postpone or delete a campaign.
 ---
 
 # Rinda campaigns
@@ -80,8 +80,8 @@ What can change depends on where the campaign is:
 - **Pause, resume or stop one buyer** ("이 회사는 잠깐 멈춰줘", "이 회사는 빼줘") → `set_recipient_state` with their buyer ids; the rest keep going. Pausing happens at once. Resuming sends again and stopping can't be undone for this campaign — both take two calls; say which buyers before the second (for stopping, the first call also lists as `skipped` the buyers it won't stop — not in the campaign, already finished or already stopped — so say those too). Pausing and resuming one buyer work only while the campaign is sending. To hold everyone, pause the campaign instead.
 - **A step skipped because of the address** (`address_problem` in `list_campaign_recipients`) → `resend_to_new_address`. Call it first with just the campaign and the buyer: it says whether it can be re-sent and from which step, and which other addresses are saved. Ask the user for the right address — or, when the address only couldn't be verified, whether it is right as it is. It sends, so two calls: before the second, say the address, the step it restarts from, that this address becomes the buyer's main email, and — when the first call lists `other_running_campaigns` — that those campaigns will send their remaining emails to it too. If `campaign_status` is paused, say the emails go out only after the campaign is resumed.
 
-## Pausing, copying, deleting
+## Pausing, deleting
 
 - **Pause / resume / archive** with `set_campaign_state`. Pause and archive happen at once (archiving a sending campaign stops it). Resume sends again — two calls: the first shows how many buyers still have emails to get and the next send; if nothing is left it says so instead.
-- **Same campaign for another list** → `copy_campaign` with that list, show its preview, then start it like a new one.
+- **Same campaign for another list** → make a new campaign for that list from step 1; its mails are written for those buyers.
 - **Delete** with `delete_campaign` (two calls) only when the user clearly wants it gone; otherwise pause or archive.
